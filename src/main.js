@@ -115,3 +115,12 @@ if(pageTransition){
   });
   addEventListener('pageshow',event=>{if(event.persisted)resetTransition();});
 }
+const heroReelToggle = document.querySelector('.hero-reel-toggle');
+if (heroReelToggle) {
+  heroReelToggle.hidden = false;
+  heroReelToggle.addEventListener('click', () => {
+    const paused = heroReelToggle.getAttribute('aria-pressed') !== 'true';
+    heroReelToggle.setAttribute('aria-pressed', String(paused));
+    heroReelToggle.closest('.hero').classList.toggle('hero-reel-paused', paused);
+  });
+}

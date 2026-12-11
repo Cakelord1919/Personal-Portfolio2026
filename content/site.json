@@ -49,6 +49,17 @@
       "imageAlt": "The Last of the Stars title artwork over an orange collapsing city",
       "demo": false,
       "caseStudy": true
+    },
+    {
+      "slug": "infiltrate-liquidate",
+      "title": "Infiltrate & Liquidate",
+      "category": "Game Design",
+      "year": "2026",
+      "summary": "Art direction, graphic design and motion for an asymmetric tabletop bluffing game.",
+      "description": "From chess-piece prototypes to a cassette-futurist card system, printed deck and promotional video.",
+      "image": "assets/infiltrate-liquidate/box-cover.jpg",
+      "imageAlt": "Infiltrate & Liquidate tabletop game box and card decks",
+      "caseStudy": true
     }
   ],
   "socialLinks": [
