@@ -1,5 +1,11 @@
 import { renderPersonalReview } from './personal-review.mjs';
 
+export const renderPersonalCover = (project, esc) => `
+  <picture class="personal-cover-picture">
+    <source media="(min-width: 801px)" srcset="${esc(project.wideCover)}">
+    <img src="${esc(project.cover)}" alt="${esc(project.coverAlt || project.title)}" loading="lazy">
+  </picture>`;
+
 export const renderPersonalGallery = (projects, esc) => {
   const bySlug = Object.fromEntries(projects.map(project => [project.slug, project]));
   const pieces = [
@@ -16,7 +22,7 @@ export const renderPersonalGallery = (projects, esc) => {
     <article id="personal-${piece.area}" class="personal-piece personal-piece-${piece.area} reveal">
       <a href="personal/${esc(piece.project.slug)}/" aria-label="View ${esc(piece.project.title)}">
         <figure class="personal-piece-media${piece.images.length > 1 ? ' personal-piece-composite' : ''}">
-          ${piece.images.map((image, imageIndex) => `<img src="${esc(image)}" alt="${esc(piece.images.length === 1 && image === piece.project.cover ? piece.project.coverAlt || piece.project.title : piece.project.title)}${piece.images.length > 1 ? ` — image ${imageIndex + 1}` : ''}" loading="lazy">`).join('')}
+          ${piece.project.wideCover ? renderPersonalCover(piece.project, esc) : piece.images.map((image, imageIndex) => `<img src="${esc(image)}" alt="${esc(piece.images.length === 1 && image === piece.project.cover ? piece.project.coverAlt || piece.project.title : piece.project.title)}${piece.images.length > 1 ? ` — image ${imageIndex + 1}` : ''}" loading="lazy">`).join('')}
           <figcaption><span>Open project</span><span>↗</span></figcaption>
         </figure>
         <div class="personal-piece-label">

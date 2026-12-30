@@ -162,7 +162,9 @@
     "role": "3D adaptation, texturing, rigging, posing and presentation",
     "tools": ["Blender", "Substance 3D Painter"],
     "cover": "assets/personal/sanada/cover.png",
-    "coverAlt": "Sanada, a fish-headed character, posed with a raised harpoon",
+    "coverAlt": "Sanada, a fish-headed 3D character in a blue shirt and green glove",
+    "selectedWorkCategory": "3D Character",
+    "wideCover": "assets/personal/sanada/10-character-select.png",
     "sourceUrl": "https://x.com/cakelord114514/status/2137089014108991897",
     "sourceLabel": "View the project on X",
     "images": [
