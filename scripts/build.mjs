@@ -51,10 +51,11 @@ const heroFrames = [
   { still: 'assets/something-lurking/overview.png', motion: 'assets/something-lurking/interaction.gif' },
   { still: 'assets/something-lurking/wrist.png', motion: 'assets/something-lurking/scale.gif' },
   { still: 'assets/infiltrate-liquidate/printed-cards.jpg' },
-  { still: 'assets/last-of-the-stars/cover.png' }
+  { still: 'assets/last-of-the-stars/cover.png' },
+  { still: 'assets/personal/sanada/10-character-select.png', focusRight: true }
 ];
 const heroReel = `<div class="hero-reel" aria-hidden="true">
-  ${heroFrames.map(({ still, motion }) => `<div class="hero-reel-frame">
+  ${heroFrames.map(({ still, motion, focusRight }) => `<div class="hero-reel-frame${focusRight ? ' hero-reel-focus-right' : ''}">
     <img src="${still}" alt="">
     ${motion ? `<picture class="hero-reel-motion"><source media="(prefers-reduced-motion: no-preference)" srcset="${motion}"><img src="${still}" alt=""></picture>` : ''}
   </div>`).join('')}

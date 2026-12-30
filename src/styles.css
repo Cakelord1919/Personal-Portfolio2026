@@ -213,19 +213,21 @@ html,body{overflow-x:clip}
 .hero-reel::after { position: absolute; inset: 0; }
 .hero-reel { z-index: -1; }
 .hero-reel img { width: 100%; height: 100%; object-fit: cover; }
+.hero-reel-focus-right img { object-position: right 35%; }
 .hero-reel-frame:nth-child(n+2) {
   opacity: 0;
-  animation: hero-image-cycle 20s infinite;
+  animation: hero-image-cycle 25s infinite;
 }
 .hero-reel-frame:nth-child(3) { animation-delay: 5s; }
 .hero-reel-frame:nth-child(4) { animation-delay: 10s; }
+.hero-reel-frame:nth-child(5) { animation-delay: 15s; }
 .hero-reel::after {
   content: "";
   background: linear-gradient(180deg, rgb(0 0 0 / 72%), rgb(0 0 0 / 45%) 45%, rgb(0 0 0 / 84%));
 }
 @keyframes hero-image-cycle {
-  0%, 22%, 53%, 100% { opacity: 0; }
-  25%, 50% { opacity: 1; }
+  0%, 17.6%, 42.4%, 100% { opacity: 0; }
+  20%, 40% { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-reel-frame:nth-child(n+2), .hero-reel-motion { display: none; }
