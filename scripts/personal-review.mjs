@@ -29,7 +29,7 @@ export const renderPersonalReview = (project, esc) => {
         </figcaption>
       </figure>
       ${figure.video ? `<figure class="personal-detail-video review-video">
-        <video controls muted playsinline preload="none" poster="../../${esc(image)}" aria-label="${esc(figure.videoLabel)}">
+        <video controls autoplay muted loop playsinline poster="../../${esc(image)}" aria-label="${esc(figure.videoLabel)}">
           <source src="../../${esc(figure.video)}" type="video/mp4">
           <a href="../../${esc(figure.video)}">Open the video</a>
         </video>
