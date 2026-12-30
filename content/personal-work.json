@@ -150,5 +150,107 @@
       "LIGHTWEIGHT CHARACTER RIG",
       "AFTER EFFECTS COMPOSITING TIMELINE"
     ]
+  },
+  {
+    "slug": "sanada",
+    "title": "Sanada",
+    "shortTitle": "Sanada",
+    "year": "2026",
+    "discipline": "3D Character / Fan Art",
+    "summary": "An unofficial Deadlock character study adapting Defensive’s concept into a posed and textured 3D model.",
+    "description": "What I liked most about Defensive’s sketch of Sanada was how casually he pulls up his sleeve. He still has a bucket hooked in his other hand. I wanted that small gesture to read even at character-select size, right down to the gold 家族 lettering, meaning “family.”",
+    "role": "3D adaptation, texturing, rigging, posing and presentation",
+    "tools": ["Blender", "Substance 3D Painter"],
+    "cover": "assets/personal/sanada/cover.png",
+    "coverAlt": "Sanada, a fish-headed character, posed with a raised harpoon",
+    "sourceUrl": "https://x.com/cakelord114514/status/2137089014108991897",
+    "sourceLabel": "View the project on X",
+    "images": [
+      "assets/personal/sanada/01-sanada.png",
+      "assets/personal/sanada/02-harpoon-reach.png",
+      "assets/personal/sanada/03-concept-to-pose.png",
+      "assets/personal/sanada/04-orthographic-views.png",
+      "assets/personal/sanada/05-scar-and-ink.png",
+      "assets/personal/sanada/06-sleeve-correctives.png",
+      "assets/personal/sanada/07-materials-and-props.png",
+      "assets/personal/sanada/08-mesh-breakdown.png",
+      "assets/personal/sanada/09-blue-rim-light.png",
+      "assets/personal/sanada/10-character-select.png"
+    ],
+    "review": {
+      "figures": [
+        {
+          "id": "sleeve-pull-pose",
+          "title": "Sanada",
+          "alt": "Character poster showing Sanada lifting his cuff while holding a bucket",
+          "caption": "The green glove leads the eye from the scar to the gold lettering under the cuff.",
+          "video": "assets/personal/sanada/turntable.mp4",
+          "videoLabel": "360° turntable"
+        },
+        {
+          "id": "harpoon-reach",
+          "title": "Harpoon reach",
+          "alt": "Front and rear views of Sanada twisting to grasp the harpoon",
+          "caption": "The left arm points forward as the right hand reaches back for the harpoon."
+        },
+        {
+          "id": "concept-to-pose",
+          "title": "From sketch to pose",
+          "alt": "Defensive’s original concept next to the 3D adaptation of the sleeve-pull pose",
+          "caption": "I kept the bucket in his left hand as he lifts his sleeve, just as in Defensive’s sketch. Original design and concept art by @Defensive25lvl."
+        },
+        {
+          "id": "orthographic-views",
+          "title": "Orthographic views",
+          "alt": "Front, side and back views of Sanada standing in a neutral pose",
+          "caption": "Front, profile and back at the same scale. The rope and bucket are hidden to show the silhouette."
+        },
+        {
+          "id": "scar-and-ink",
+          "title": "Scar & ink",
+          "alt": "Close-ups of Sanada’s facial scar and wave tattoo with gold lettering",
+          "caption": "A raised edge catches the light on the scar. The waves wrap around the arm beneath 家族, meaning “family.”"
+        },
+        {
+          "id": "sleeve-correctives",
+          "title": "The sleeve pull",
+          "alt": "Side-by-side renders with the sleeve corrective shapes off and on",
+          "caption": "The same pose with five shape keys switched off and on. The cuff gathers at the fingertips while the biceps carries the lettering toward the camera.",
+          "video": "assets/personal/sanada/sleeve-pull.mp4",
+          "videoLabel": "Sleeve pull loop",
+          "compare": true
+        },
+        {
+          "id": "materials-and-props",
+          "title": "Materials & props",
+          "alt": "Rope, belt pouches, bucket and the five base-color maps",
+          "caption": "Leather stitching, rope strands and small patches of rust break up the broad shapes. The five base color maps are shown below."
+        },
+        {
+          "id": "mesh-breakdown",
+          "title": "Mesh breakdown",
+          "alt": "Wireframe views with enlarged details of the fingers, cuff and elbow",
+          "caption": "The sleeve-pull scene contains 51,160 triangles across eight visible meshes, including the rope and bucket."
+        },
+        {
+          "id": "blue-rim-light",
+          "title": "Blue rim light",
+          "alt": "Isolated blue highlight pass alongside the final lit render",
+          "caption": "I separated the highlights to control the spill of blue light along the arm and shoulder."
+        },
+        {
+          "id": "character-select",
+          "title": "Character select",
+          "alt": "Sanada posed in a fan-made Deadlock character-select mockup",
+          "caption": "An unofficial character-select mockup. Original Deadlock interface elements and roster portraits belong to Valve and their respective artists."
+        }
+      ],
+      "credits": [
+        { "name": "Defensive / @Defensive25lvl", "role": "Original character design and concept art", "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1xtpg0z/deadlock-occoncept-character-sanada-update/" },
+        { "name": "elagrimm / @Elagrimm6", "role": "Deadlock Blender shader", "url": "https://x.com/Elagrimm6" },
+        { "name": "@StudioA2KIA", "role": "Shader guidance", "url": "https://x.com/StudioA2KIA" }
+      ],
+      "disclaimer": "This is an unofficial fan project. Deadlock, its original interface elements and the roster portraits belong to Valve and their respective creators."
+    }
   }
 ]

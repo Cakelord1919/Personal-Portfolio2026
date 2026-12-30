@@ -81,6 +81,20 @@ document.addEventListener('click',event=>{
   }
 },true);
 
+for (const comparison of document.querySelectorAll('[data-review-comparison]')) {
+  const slider = comparison.querySelector('input');
+  const update = () => {
+    comparison.style.setProperty('--after', slider.value + '%');
+    const valueText = slider.value === '0' ? 'Correctives off'
+      : slider.value === '100' ? 'Correctives on'
+      : slider.value + '% corrected view';
+    slider.setAttribute('aria-valuetext', valueText);
+  };
+  slider.addEventListener('input', update);
+  update();
+  comparison.hidden = false;
+}
+
 const pageTransition=document.querySelector('.page-transition');
 const transitionRoot=document.documentElement;
 const transitionDuration=520;

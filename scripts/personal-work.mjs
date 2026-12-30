@@ -1,3 +1,5 @@
+import { renderPersonalReview } from './personal-review.mjs';
+
 export const renderPersonalGallery = (projects, esc) => {
   const bySlug = Object.fromEntries(projects.map(project => [project.slug, project]));
   const pieces = [
@@ -6,14 +8,15 @@ export const renderPersonalGallery = (projects, esc) => {
     { area: 'romero', project: bySlug['site-romero-5-underground'], images: [bySlug['site-romero-5-underground'].images[0]] },
     { area: 'landscape', project: bySlug['level-pt-1'], images: [bySlug['level-pt-1'].images[0]] },
     { area: 'quad', project: bySlug['rotten-inside-banners'], images: bySlug['rotten-inside-banners'].images },
-    { area: 'motion', project: bySlug['mo-chibi-character-showcase'], images: [bySlug['mo-chibi-character-showcase'].cover] }
+    { area: 'motion', project: bySlug['mo-chibi-character-showcase'], images: [bySlug['mo-chibi-character-showcase'].cover] },
+    { area: 'sanada', project: bySlug.sanada, images: [bySlug.sanada.cover] }
   ];
 
   return pieces.map((piece, index) => `
     <article id="personal-${piece.area}" class="personal-piece personal-piece-${piece.area} reveal">
       <a href="personal/${esc(piece.project.slug)}/" aria-label="View ${esc(piece.project.title)}">
         <figure class="personal-piece-media${piece.images.length > 1 ? ' personal-piece-composite' : ''}">
-          ${piece.images.map((image, imageIndex) => `<img src="${esc(image)}" alt="${esc(piece.project.title)}${piece.images.length > 1 ? ` — image ${imageIndex + 1}` : ''}" loading="lazy">`).join('')}
+          ${piece.images.map((image, imageIndex) => `<img src="${esc(image)}" alt="${esc(piece.images.length === 1 && image === piece.project.cover ? piece.project.coverAlt || piece.project.title : piece.project.title)}${piece.images.length > 1 ? ` — image ${imageIndex + 1}` : ''}" loading="lazy">`).join('')}
           <figcaption><span>Open project</span><span>↗</span></figcaption>
         </figure>
         <div class="personal-piece-label">
@@ -43,6 +46,8 @@ export const renderPersonalDetail = (project, allProjects, esc) => {
   </figure>` : '';
   const sourceUrl = project.sourceUrl || project.artstationUrl;
   const sourceLabel = project.sourceLabel || 'View original on ArtStation';
+  const media = project.review ? renderPersonalReview(project, esc) : `${video}
+  <div class="personal-detail-images${project.slug === 'rotten-inside-banners' ? ' personal-detail-images-grid' : ''}${project.slug === 'hecor-orbital-weapon' ? ' personal-detail-images-hecor' : ''}${project.slug === 'mo-chibi-character-showcase' ? ' personal-detail-images-mo' : ''}">${images}</div>`;
   const description = esc(project.description).replace('High-Energy Concentration Orbital Railgun', '<strong>H</strong>igh-<strong>E</strong>nergy <strong>C</strong>oncentration <strong>O</strong>rbital <strong>R</strong>ailgun');
 
   return `<section class="personal-detail-intro">
@@ -51,7 +56,7 @@ export const renderPersonalDetail = (project, allProjects, esc) => {
     <p>${esc(project.summary)}</p>
   </section>
   <dl class="personal-detail-facts">
-    <div><dt>ROLE</dt><dd>${esc(project.discipline)}</dd></div>
+    <div><dt>ROLE</dt><dd>${esc(project.role || project.discipline)}</dd></div>
     <div><dt>TOOLS</dt><dd>${project.tools.map(esc).join(' / ')}</dd></div>
     <div><dt>YEAR</dt><dd>${esc(project.year)}</dd></div>
   </dl>
@@ -59,8 +64,7 @@ export const renderPersonalDetail = (project, allProjects, esc) => {
     <span class="micro">PROJECT NOTE</span>
     <div><p>${description}</p>${project.quote ? `<blockquote class="personal-source-quote"><p>${esc(project.quote)}</p><cite>${esc(project.quoteSource || '')}</cite></blockquote>` : ''}${project.credit ? `<p class="personal-credit">${esc(project.credit)}</p>` : ''}</div>
   </section>
-  ${video}
-  <div class="personal-detail-images${project.slug === 'rotten-inside-banners' ? ' personal-detail-images-grid' : ''}${project.slug === 'hecor-orbital-weapon' ? ' personal-detail-images-hecor' : ''}${project.slug === 'mo-chibi-character-showcase' ? ' personal-detail-images-mo' : ''}">${images}</div>
+  ${media}
   <div class="personal-detail-links">
     <a href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(sourceLabel)} ↗</a>
     ${project.referenceUrl ? `<a href="${esc(project.referenceUrl)}" target="_blank" rel="noopener noreferrer">${esc(project.referenceLabel || 'View source')} ↗</a>` : ''}
